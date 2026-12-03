@@ -30,6 +30,7 @@ html[data-page="index"] .case-notebook{grid-template-columns:1fr;gap:6px;padding
 html[data-page="index"] .modal{padding:16px;background:rgba(19,40,27,.65);backdrop-filter:blur(5px)}
 html[data-page="index"] .modal-content{border:0;border-radius:20px;background:#fff;box-shadow:0 16px 60px #142c3433;padding:24px;max-height:calc(100dvh - 32px);overflow:auto}
 html[data-page="index"] .modal-content h2{font-size:25px;line-height:1.4;color:#233e33}
+html[data-page="index"] .intro-content h2{font-size:23px}
 html[data-page="index"] .modal-content button{border:0;border-radius:12px;background:#32664a;color:#fff;padding:12px 16px;box-shadow:none;font-size:16px}
 .farm-heading{position:absolute;z-index:40;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#fffffff2;border:1px solid #d9e4db;border-radius:14px;color:#233e33}
 .farm-heading h1{font-size:18px;margin:0 0 4px;line-height:1.3}
