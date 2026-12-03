@@ -8,18 +8,7 @@
  const nav = document.createElement('nav');
  nav.className = 'mobile-menu'; nav.setAttribute('aria-label','게임 메뉴');
  if(page === 'index') {
-  const pause=document.createElement('button');pause.textContent='잠시 멈추기';
-  pause.onclick=()=>{if(typeof togglePauseMenu==='function')togglePauseMenu()};nav.append(pause);
-  document.querySelector('.side')?.prepend(nav);
-  const places=document.createElement('details');places.className='mobile-destinations';
-  places.innerHTML='<summary>장소 선택</summary><p>지도 속 건물을 터치하거나 아래 장소 이름을 눌러 이동하세요.</p><div class="place-list"></div>';
-  if(typeof mapDestinations!=='undefined') for(const p of mapDestinations){
-   const b=document.createElement('button');b.type='button';b.textContent=p.name;b.dataset.place=p.id;
-   b.onclick=()=>{driveToDestination(p);places.querySelectorAll('button').forEach(el=>el.removeAttribute('aria-current'));b.setAttribute('aria-current','location');places.open=false;document.querySelector('.action-row')?.scrollIntoView({block:'center',behavior:'smooth'})};
-   places.querySelector('.place-list').append(b);
-  }
-  document.querySelector('.game-wrap')?.append(places);
-  for(const section of document.querySelectorAll('.side>.fold-section'))if(!section.querySelector('#taskText'))section.classList.add('collapsed');
+  // Map controls and navigation live in the main game layout.
  } else if(page !== 'star') {
   const back=document.createElement('a');back.href=base;back.textContent='체험 지도로 돌아가기';nav.append(back);
   if(page === 'chickensoup'){

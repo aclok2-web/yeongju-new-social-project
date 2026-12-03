@@ -1,0 +1,61 @@
+/* Shared gameplay presentation. Keep the map and the next action in focus. */
+[hidden]{display:none!important}
+:root{--ink:#233e33;--line:#d9e4db;--green:#32664a;--shadow:none}
+button,a{touch-action:manipulation}
+button{min-height:44px}
+html[data-page="index"] body{background:#f3f6ef;color:#233e33;height:auto;min-height:100dvh;overflow:auto}
+html[data-page="index"] .wrap{width:min(1100px,100%);height:auto;min-height:100dvh;padding:16px;gap:14px}
+html[data-page="index"] .play-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px;border:0;background:none;color:#233e33;box-shadow:none}
+html[data-page="index"] h1{font-size:22px;line-height:1.4;letter-spacing:-.7px}
+.menu-button{border:1px solid #ccd9cf;background:#fff;color:#315640;border-radius:12px;padding:8px 16px;font-weight:700}
+html[data-page="index"] .layout{display:flex;flex-direction:column;gap:12px;flex:none}
+html[data-page="index"] .side{order:-1;display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.mission-card{background:white;border:1px solid #d9e4db;border-radius:16px;padding:16px}
+.mission-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#587462}
+.mission-meta strong{color:#32664a}
+html[data-page="index"] #taskText{margin:8px 0 0;padding:0;min-height:0;border:0;background:none;box-shadow:none;font-size:17px;line-height:1.65;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.next-place{width:100%;margin-top:12px;padding:10px 14px;border:0;border-radius:10px;background:#32664a;color:#fff;font-size:15px;font-weight:700;text-align:center}
+html[data-page="index"] .game-wrap{position:relative;display:flex;flex-direction:column;flex:none;height:auto;min-height:0;overflow:hidden;border:1px solid #d9e4db;border-radius:16px;box-shadow:none;background:#fff}
+html[data-page="index"] #game{display:block;width:100%;height:auto;aspect-ratio:3/2;flex:none;background:#7fb56c;outline:none}
+.map-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;font-size:13px;line-height:1.5;color:#5c6e60;background:#fff}
+#truckHud{color:#32664a}
+html[data-page="index"] .action-row{position:static;transform:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:stretch;padding:0 12px 12px;background:white;width:auto}
+html[data-page="index"] .action-row:not(:has(button[style*="block"])){display:none}
+html[data-page="index"] .action-row button{flex:1;padding:12px;min-height:48px;border:0;border-radius:10px;background:#32664a;color:white;box-shadow:none;font-size:16px;line-height:1.4}
+html[data-page="index"] .rpg-dialog{position:static;transform:none;margin:0;padding:14px;border:0;border-top:1px solid #d9e4db;box-shadow:none;background:#f4f8f1;max-height:none;min-height:0}
+html[data-page="index"] .rpg-dialog summary{font-size:15px}
+html[data-page="index"] .rpg-dialog p{font-size:16px;line-height:1.65}
+html[data-page="index"] .case-notebook{grid-template-columns:1fr;gap:6px;padding:14px;background:#fff8e8;border:1px solid #e9dfc7;border-radius:12px;font-size:14px;line-height:1.5}
+html[data-page="index"] .modal{padding:16px;background:rgba(19,40,27,.65);backdrop-filter:blur(5px)}
+html[data-page="index"] .modal-content{border:0;border-radius:20px;background:#fff;box-shadow:0 16px 60px #142c3433;padding:24px;max-height:calc(100dvh - 32px);overflow:auto}
+html[data-page="index"] .modal-content h2{font-size:25px;line-height:1.4;color:#233e33}
+html[data-page="index"] .modal-content button{border:0;border-radius:12px;background:#32664a;color:#fff;padding:12px 16px;box-shadow:none;font-size:16px}
+.farm-heading{position:absolute;z-index:40;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#fffffff2;border:1px solid #d9e4db;border-radius:14px;color:#233e33}
+.farm-heading h1{font-size:18px;margin:0 0 4px;line-height:1.3}
+.farm-heading p{font-size:13px;line-height:1.5;margin:0}
+.farm-heading a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;border:1px solid #d9e4db;border-radius:10px;color:#32664a;text-decoration:none;font-size:14px;font-weight:700;background:#fff}
+html[data-page="tycoon"] .help,html[data-page="tycoon"] .mobile-menu{display:none!important}
+html[data-page="tycoon"] .map-zoom-controls{top:110px;right:12px;left:auto;transform:none;border:1px solid #d9e4db;box-shadow:none;border-radius:12px}
+html[data-page="tycoon"] .map-zoom-controls button{width:44px;height:44px;border:0;box-shadow:none;border-radius:8px}
+html[data-page="tycoon"] .toast{bottom:340px;font-size:14px}
+html[data-page="chickensoup"] .top{background:#fff;color:#233e33;border-bottom:1px solid #d9e4db}
+html[data-page="chickensoup"] .top h1{font-size:18px}
+html[data-page="chickensoup"] .top small,html[data-page="chickensoup"] .stats .stat:last-child{display:none}
+html[data-page="chickensoup"] .panel{border:1px solid #d9e4db;border-radius:12px;box-shadow:none;background:#fff;color:#233e33}
+html[data-page="chickensoup"] .panel h3{font-size:16px;margin:0 0 8px}
+html[data-page="chickensoup"] .banner{display:none}
+html[data-page="chickensoup"] .card{border:0;border-radius:18px;box-shadow:0 12px 40px #0002}
+html[data-page="ai learn"] .app,html[data-page="declare"] .paper{border-radius:16px;box-shadow:none}
+@media(max-width:900px),(pointer:coarse){
+ html[data-page="index"] .wrap{padding:12px;gap:12px}
+ html[data-page="index"] h1{font-size:20px}
+ .mission-card{padding:14px}
+ html[data-page="index"] #taskText{font-size:16px;line-height:1.6}
+ html[data-page="chickensoup"] .panel.controls,html[data-page="chickensoup"] .panel:has(#log){display:none}
+ html[data-page="chickensoup"] .step{font-size:14px;padding:8px;line-height:1.5}
+ html[data-page="chickensoup"] .order{font-size:14px;line-height:1.6}
+ html[data-page="chickensoup"] .kitchen-controls{background:#fff;border-top:1px solid #d9e4db;border-bottom:1px solid #d9e4db;box-shadow:none}
+ html[data-page="chickensoup"] .kitchen-actions button{border:0;border-radius:10px;background:#32664a;color:#fff;box-shadow:none}
+ html[data-page="chickensoup"] .goal-guide span{font-size:12px;padding:3px 6px;max-width:210px}
+ html[data-page="chickensoup"] .goal-guide b{font-size:26px!important}
+}

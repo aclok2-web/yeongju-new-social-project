@@ -1,4 +1,5 @@
 (()=>{
+  if(document.documentElement.dataset.page==='index')return;
   const css=document.createElement('style');css.textContent='.goal-guide{position:fixed;z-index:95;pointer-events:none;color:#e60012;font:900 16px "Malgun Gothic",sans-serif;text-align:center;filter:drop-shadow(0 1px 2px white)}.goal-guide span{display:block;background:#fffefa;border:2px solid #e60012;border-radius:6px;padding:3px 7px;white-space:nowrap}.goal-guide b{display:block;font-size:42px;line-height:44px;color:#e60012;text-shadow:2px 0 white,-2px 0 white,0 2px white,0 -2px white}';document.head.append(css);
   const markers=[];
   function visible(e){return e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';}
@@ -45,7 +46,7 @@
       return [dom('#endingModal button','다시 시작'),dom('#pauseModal button','계속 진행')].filter(Boolean);
     }
     if(file==='chickensoup.html'){
-      if(visible(document.querySelector('#intro:not(.hidden)')))return [dom('#intro .modes','협동 모드 선택')];
+      if(visible(document.querySelector('#intro:not(.hidden)')))return [];
       if(visible(document.querySelector('#end:not(.hidden)')))return [dom('#end button','배달앱으로 돌아가기')];
       if(!playing)return [dom('#pause button','재개하기')];return players.map(station);
     }

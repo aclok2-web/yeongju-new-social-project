@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>사회적경제로 행복한 도시 영주 만들기</title>
+<title>함께 만드는 영주</title>
 <style>
 :root{
   --ink:#203428;
@@ -295,14 +295,15 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
 .log{overflow-y:auto}.modal-content{max-height:94dvh;overflow-y:auto}
 @media(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}.wrap{height:auto;min-height:100dvh}.layout{display:flex;flex-direction:column;flex:none}.game-wrap{height:70dvh;min-height:480px;flex:none}.side{height:auto;overflow:visible;display:grid;grid-template-rows:none;grid-auto-rows:max-content}.section-toggle{font-size:14px;padding:9px}.fold-content{padding:9px}.task-card,.log,.inv,.stat{font-size:13px}.rpg-dialog summary{font-size:17px}.rpg-dialog p{font-size:16px}.rpg-dialog{left:8px;right:8px;bottom:8px;padding:10px}.side>.fold-section:first-child .section-toggle{font-size:19px}#taskText{font-size:19px;min-height:100px}.log{height:100px}}
 </style>
-<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="mobile.css?v=20261203">
+<link rel="stylesheet" href="play.css?v=20261203">
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="introModal">
   <div class="modal-content intro-content">
-    <h2>사회적경제로 행복한 도시 영주 만들기</h2>
+    <h2>함께 만드는 영주</h2>
     <video id="introVideo" class="intro-video" autoplay muted playsinline controls preload="auto" onended="enableIntroStart()">
       <source src="김세은_배달앱_인트로.mp4" type="video/mp4">
       브라우저가 인트로 영상을 지원하지 않습니다.
@@ -319,7 +320,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
     <img id="endingFestivalImage" class="ending-image" src="yeongju_festival_final.png" alt="영주 축제 엔딩 이미지">
     <p id="finalFeedback"></p>
     <p class="project-credit">Original Project © 2026 영주한국효문화진흥원</p>
-    <button onclick="restartGame()">다시 경영하기</button>
+    <button onclick="restartGame()">다시 플레이</button>
   </div>
 </div>
 
@@ -341,25 +342,12 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
 </div>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1>사회적경제로 행복한 도시 영주 만들기</h1>
-      <p>생산·배달·장사·세금 납부를 통해 주민이 돌아오는 영주의 경제 순환을 만드는 게임입니다.</p>
-    </div>
-    <div class="cash-badge">
-      <span>공동 보유금</span>
-      <strong id="topCash">80원</strong>
-    </div>
-  </header>
+  <header class="play-header"><h1>함께 만드는 영주</h1><button class="menu-button" onclick="openPauseMenu()" aria-label="게임 메뉴 열기">메뉴</button></header>
 
   <main class="layout">
     <section class="game-wrap">
       <canvas id="game" width="1536" height="1024" tabindex="0" aria-label="영주 배달 지도"></canvas>
-      <div class="hud">
-        <div class="hudbox" id="nearHud">공동 저장고 앞에서 시작하세요</div>
-        <div class="hudbox" id="truckHud">트럭 적재: 없음</div>
-        <div class="hudbox" id="stageHud">영주 농산물 물류</div>
-      </div>
+      <div class="map-caption"><span id="nearHud">건물을 터치해 이동하세요</span><span id="truckHud" hidden></span></div>
       <div class="action-row">
         <button id="farmGameBtn" onclick="openFarmGame()">농사하기</button>
         <button id="farmLoadBtn" onclick="loadFarmBundle()">쌀·인삼·마늘 한 번에 싣기</button>
@@ -374,105 +362,21 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
         <button id="policeChaseBtn" onclick="chaseCulpritToHyoCenter()">효문화진흥원으로 추적하기</button>
         <button id="socialMissionBtn" onclick="openSocialConsultingGame()">컨설팅 받기</button>
       </div>
-      <details class="rpg-dialog" open>
+      <details class="rpg-dialog" hidden open>
         <summary id="rpgSpeaker">오늘의 목표</summary>
         <p id="rpgLine">공동 저장고에서 판매할 농산물을 실으세요.</p>
       </details>
     </section>
 
     <aside class="side">
-      <div class="fold-section">
-        <button class="section-toggle" onclick="toggleSection(this)">오늘의 목표</button>
-        <div class="fold-content">
-          <div class="task-card" id="taskText">공동 저장고에서 판매할 농산물을 실으세요.</div>
-        </div>
+      <section class="mission-card" aria-label="현재 미션">
+        <div class="mission-meta"><strong>지금 할 일</strong><span id="stageHud">미션 1 / 7</span></div>
+        <p id="taskText"></p>
+        <button id="nextPlaceBtn" class="next-place" onclick="goToMissionPlace()">목표 장소로 이동</button>
+      </section>
+      <div id="policeNotebook" class="case-notebook" style="display:none">
+        <strong>수사 단서</strong><div>가방 <b id="clueBag">?</b></div><div>옷 <b id="clueClothes">?</b></div><div>신발 <b id="clueShoes">?</b></div>
       </div>
-
-      <div class="fold-section">
-        <button class="section-toggle" onclick="toggleSection(this)">지역행복도</button>
-        <div class="fold-content">
-          <div class="stats">
-            <div class="stat"><strong id="happinessText">40</strong><span>지역행복도</span></div>
-            <div class="stat"><strong id="safetyText">40</strong><span>치안</span></div>
-            <div class="stat"><strong id="welfareText">40</strong><span>복지</span></div>
-            <div class="stat"><strong id="educationText">40</strong><span>교육</span></div>
-            <div class="stat"><strong id="economyText">40</strong><span>경제</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fold-section" id="policeNotebook" style="display:none">
-        <button class="section-toggle" onclick="toggleSection(this)">🔎 수사수첩 · 사라진 영주한우</button>
-        <div class="fold-content case-notebook">
-          <div>가방: <b id="clueBag">?</b></div>
-          <div>옷: <b id="clueClothes">?</b></div>
-          <div>신발: <b id="clueShoes">?</b></div>
-        </div>
-      </div>
-
-      <div class="fold-section" style="display:none">
-        <button class="section-toggle" onclick="toggleSection(this)">재고</button>
-        <div class="fold-content">
-          <div class="inventory">
-            <div class="inv">밀가루<b id="flourText">0</b></div>
-            <div class="inv">우유<b id="milkText">0</b></div>
-            <div class="inv">계란<b id="eggText">0</b></div>
-            <div class="inv">반죽<b id="doughText">0</b></div>
-            <div class="inv">빵<b id="breadText">0</b></div>
-            <div class="inv">손님<b id="customerText">0</b></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fold-section">
-        <button class="section-toggle" onclick="toggleSection(this)">농장 연동 공동 저장고</button>
-        <div class="fold-content">
-          <div class="inventory">
-            <div class="inv">쌀<b id="sharedRiceText">0</b></div>
-            <div class="inv">풍기인삼<b id="sharedGinsengText">0</b></div>
-            <div class="inv">마늘<b id="sharedGarlicText">0</b></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fold-section">
-        <button class="section-toggle" onclick="toggleSection(this)">식당 재고 · 품목별 최대 20</button>
-        <div class="fold-content"><div class="inventory">
-          <div class="inv">쌀<b id="restaurantRiceText">0/20</b></div>
-          <div class="inv">풍기인삼<b id="restaurantGinsengText">0/20</b></div>
-          <div class="inv">마늘<b id="restaurantGarlicText">0/20</b></div>
-        </div></div>
-      </div>
-
-      <div class="fold-section" style="display:none">
-        <button class="section-toggle" onclick="toggleSection(this)">생산 진행</button>
-        <div class="fold-content">
-          <div>반죽</div>
-          <div class="meter-track"><div class="meter-fill" id="mixFill"></div></div>
-          <div style="margin-top:6px">오븐</div>
-          <div class="meter-track"><div class="meter-fill" id="bakeFill"></div></div>
-        </div>
-      </div>
-
-      <div class="fold-section collapsed" style="display:none">
-        <button class="section-toggle" onclick="toggleSection(this)">배달 주문</button>
-        <div class="fold-content">
-          <div class="task-card" id="orderText">아직 배달 주문이 없습니다. 빵을 구우면 주문이 들어옵니다.</div>
-        </div>
-      </div>
-
-      <div class="fold-section collapsed">
-        <button class="section-toggle" onclick="toggleSection(this)">미니맵</button>
-        <div class="fold-content"><canvas id="miniMap" width="290" height="180"></canvas></div>
-      </div>
-
-      <div class="fold-section">
-        <button class="section-toggle" onclick="toggleSection(this)">영업 기록</button>
-        <div class="fold-content"><div class="log" id="logText">영업을 시작해 보세요.</div></div>
-      </div>
-
-      <button class="start" id="startBtn" onclick="startGame()">처음부터 시작</button>
-      <button class="small-btn" onclick="resetTruck()">공동 저장고로 돌아가기</button>
     </aside>
   </main>
 </div>
@@ -480,8 +384,6 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
 <script>
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const miniMap = document.getElementById("miniMap");
-const mctx = miniMap.getContext("2d");
 const W = canvas.width;
 const H = canvas.height;
 const WORLD_W = 1536;
@@ -564,6 +466,7 @@ const roadNodes=[...roadGraph.keys()].map(k=>{const [x,y]=k.split(",").map(Numbe
 function nearestRoadNode(x,y){return roadNodes.reduce((best,n)=>!best||dist(x,y,n.x,n.y)<best.d?{...n,d:dist(x,y,n.x,n.y)}:best,null)}
 function findRoadRoute(sx,sy,tx,ty){const start=nearestRoadNode(sx,sy),end=nearestRoadNode(tx,ty),cost=new Map([[start.key,0]]),prev=new Map(),open=new Set([start.key]);while(open.size){let cur=[...open].reduce((a,b)=>(cost.get(a)??Infinity)<=(cost.get(b)??Infinity)?a:b);open.delete(cur);if(cur===end.key)break;for(const edge of roadGraph.get(cur)||[]){const next=(cost.get(cur)||0)+edge.cost;if(next<(cost.get(edge.key)??Infinity)){cost.set(edge.key,next);prev.set(edge.key,cur);open.add(edge.key)}}}const keys=[];let cur=end.key;while(cur){keys.unshift(cur);if(cur===start.key)break;cur=prev.get(cur)}return keys.map(k=>{const [x,y]=k.split(",").map(Number);return {x,y}})}
 function driveToDestination(place){
+  document.querySelector(".rpg-dialog").hidden=true;
   moveTruckToDestination(place);
   showToast(place.name+"에 도착했습니다.");
   updateActionButtons();updateUI();draw();
@@ -575,10 +478,10 @@ const ingredientInfo = {
   egg:{label:"계란", unit:"판", cost:6, supplier:"coop"}
 };
 
-function loadDeliveryWarehouse(){try{const raw=localStorage.getItem("yeongjuDeliveryWarehouse");const d=raw?JSON.parse(raw):{},mealCirculation=Number.isFinite(d.mealCirculation)?d.mealCirculation:0;return {...d,money:Number.isFinite(d.money)?d.money:1000,taxPaid:Number.isFinite(d.taxPaid)?d.taxPaid:0,localValue:Number.isFinite(d.localValue)?d.localValue:0,mealCirculation,circulation:mealCirculation,residentsGained:Math.min(10,Math.floor(mealCirculation/2)),inventory:{rice:0,ginseng:0,garlic:0,...(d.inventory||{})},farm:{rice:20,ginseng:20,garlic:20,...(d.farm||{})},restaurant:{rice:0,ginseng:0,garlic:0,...(d.restaurant||{})}}}catch(e){return {money:1000,taxPaid:0,localValue:0,mealCirculation:0,circulation:0,residentsGained:0,inventory:{rice:0,ginseng:0,garlic:0},farm:{rice:20,ginseng:20,garlic:20},restaurant:{rice:0,ginseng:0,garlic:0}}}}
-function saveDeliveryWarehouse(){localStorage.setItem("yeongjuDeliveryWarehouse",JSON.stringify(deliveryWarehouse));}
+function loadDeliveryWarehouse(){try{const raw=localStorage.getItem("yeongjuDeliveryWarehouse");const d=raw?JSON.parse(raw):{},mealCirculation=Number.isFinite(d.mealCirculation)?d.mealCirculation:0;return {...d,taxPaid:Number.isFinite(d.taxPaid)?d.taxPaid:0,localValue:Number.isFinite(d.localValue)?d.localValue:0,mealCirculation,circulation:mealCirculation,residentsGained:Math.min(10,Math.floor(mealCirculation/2)),inventory:{rice:0,ginseng:0,garlic:0,...(d.inventory||{})},farm:{rice:20,ginseng:20,garlic:20,...(d.farm||{})},restaurant:{rice:0,ginseng:0,garlic:0,...(d.restaurant||{})}}}catch(e){return {taxPaid:0,localValue:0,mealCirculation:0,circulation:0,residentsGained:0,inventory:{rice:0,ginseng:0,garlic:0},farm:{rice:20,ginseng:20,garlic:20},restaurant:{rice:0,ginseng:0,garlic:0}}}}
+function saveDeliveryWarehouse(){delete deliveryWarehouse.money;localStorage.setItem("yeongjuDeliveryWarehouse",JSON.stringify(deliveryWarehouse));}
 const deliveryWarehouse=loadDeliveryWarehouse();
-delete deliveryWarehouse.restaurantMoney;
+delete deliveryWarehouse.restaurantMoney;delete deliveryWarehouse.money;
 function ensureMissionQuest(){
   const base={stage:0,residents:0,farmLocal:{rice:0,ginseng:0,garlic:0},marketDelivered:{rice:0,ginseng:0,garlic:0},farmRestaurant:{rice:0,ginseng:0,garlic:0},restaurantDelivered:{rice:0,ginseng:0,garlic:0},mealsServed:0,completed:false};
   deliveryWarehouse.quest={...base,...(deliveryWarehouse.quest||{})};
@@ -646,8 +549,8 @@ ensureRegionalStats();
 
 function missionGoalText(){
   const q=ensureMissionQuest(),fmt=p=>`쌀 ${Math.min(5,p.rice)}/5 · 풍기인삼 ${Math.min(5,p.ginseng)}/5 · 마늘 ${Math.min(5,p.garlic)}/5`;
-  if(q.stage===0)return `인삼마을에서 풍기인삼·마늘·쌀을 5개씩 심고 수확해 지방 특산물을 만드세요. (${fmt(q.farmLocal)})`;
-  if(q.stage===1)return `풍기인삼·마늘·쌀을 전통시장에 5개씩 납품해 전통시장을 활성화하세요. (${fmt(q.marketDelivered)})`;
+  if(q.stage===0)return `인삼마을에서 쌀·인삼·마늘을 5개씩 수확하세요. (${fmt(q.farmLocal)})`;
+  if(q.stage===1)return `쌀·인삼·마늘을 전통시장에 5개씩 납품하세요. (${fmt(q.marketDelivered)})`;
   if(q.stage===2)return `전통시장에서 받은 쌀·인삼·마늘을 삼계탕 맛집에 한 번에 납품하세요. (${fmt(q.restaurantDelivered)})`;
   if(q.stage===3)return `삼계탕 2그릇을 팔아 영주의 맛집으로 소문나세요. (${Math.min(2,q.mealsServed)}/2)`;
   if(q.stage===4)return "영주시문화센터에서 교육하여 일자리를 창출하세요.";
@@ -657,7 +560,7 @@ function missionGoalText(){
     return "「사라진 영주한우를 찾아라!」 "+(goals[q.beefTheft.step]||"사건을 해결했습니다.");
   }
   if(q.stage===6)return "영주시사회적경제지원센터에서 컨설팅을 받고 사회적기업을 만드세요.";
-  return "모든 목표를 달성했습니다. 엔딩 영상이 준비될 예정입니다.";
+  return "모든 미션을 완료했습니다. 함께 만든 영주 축제를 즐겨 보세요.";
 }
 
 // 현재 미션의 다음 행동 지점을 지도 위 빨간 화살표로 안내합니다.
@@ -798,6 +701,7 @@ function advanceBeefTheftMission(){
 }
 
 function showCaseDialogue(speaker,line){
+  const dialog=document.querySelector(".rpg-dialog");dialog.hidden=false;dialog.open=true;
   document.getElementById("rpgSpeaker").innerText=speaker;
   document.getElementById("rpgLine").innerText=line;
   showToast(line);
@@ -842,7 +746,6 @@ function selectInvestigationCitizen(citizen){
 
 const state = {
   running:false,
-  cash:deliveryWarehouse.money,
   reputation:deliveryWarehouse.localValue,
   localSpend:deliveryWarehouse.taxPaid,
   localValue:deliveryWarehouse.localValue,
@@ -920,7 +823,6 @@ function togglePauseMenu(){
 function startGame(){
   Object.assign(state, {
     running:true,
-    cash:deliveryWarehouse.money,
     reputation:deliveryWarehouse.localValue,
     localSpend:deliveryWarehouse.taxPaid,
     localValue:deliveryWarehouse.localValue,
@@ -950,7 +852,6 @@ function startGame(){
   resetTruck();
   spawnCustomer(true);
   spawnCustomer(true);
-  showToast("공동 저장고에서 농산물을 싣고 판매장이나 식당으로 출발하세요.");
   updateUI();
 }
 
@@ -1020,11 +921,11 @@ function sellFarmStock(destination){
   const earned=items.reduce((n,i)=>n+Math.floor(farmStockInfo[i.type].price*i.qty*(isRestaurant?1.2:1)),0),qty=items.reduce((n,i)=>n+i.qty,0),label=items.map(i=>`${i.label} ${i.qty}개`).join(" · ");
   if(isRestaurant)for(const i of items)deliveryWarehouse.restaurant[i.type]+=i.qty;
   const tax=Math.max(1,Math.floor(earned*.1)),valueGain=Math.max(2,Math.round(tax/3)+qty+(isRestaurant?2:0));
-  state.cash+=earned-tax;state.taxPaid+=tax;state.localSpend=state.taxPaid;state.localValue=Math.min(100,state.localValue+valueGain);state.reputation=state.localValue;
-  deliveryWarehouse.money=state.cash;deliveryWarehouse.taxPaid=state.taxPaid;deliveryWarehouse.localValue=state.localValue;truck.cargo=null;state.sold++;
+  state.taxPaid+=tax;state.localSpend=state.taxPaid;state.localValue=Math.min(100,state.localValue+valueGain);state.reputation=state.localValue;
+  deliveryWarehouse.taxPaid=state.taxPaid;deliveryWarehouse.localValue=state.localValue;truck.cargo=null;state.sold++;
   for(const i of items)syncMissionDelivery(destination,i.type,i.qty);
   if(destination==="traditionalMarket"&&ensureMissionQuest().stage===2)collectMarketBundle(false);
-  state.task=missionGoalText();saveDeliveryWarehouse();addLog(`${label} 일괄 납품 · 매출 ${formatWon(earned)} · 세금 ${formatWon(tax)}`);showToast(destination==="traditionalMarket"&&ensureMissionQuest().stage===2?"시장 납품 완료! 식당 재료를 실었습니다. 삼계탕집으로 바로 가세요.":"재료 일괄 납품 완료!");updateActionButtons();updateUI();
+  state.task=missionGoalText();saveDeliveryWarehouse();addLog(`${label} 납품 완료`);showToast(destination==="traditionalMarket"&&ensureMissionQuest().stage===2?"시장 납품 완료! 식당 재료를 실었습니다. 삼계탕집으로 바로 가세요.":"재료 일괄 납품 완료!");updateActionButtons();updateUI();
 }
 
 function toggleSection(btn){
@@ -1062,15 +963,10 @@ function buyIngredient(type){
     showToast("트럭에 이미 짐이 있습니다. 먼저 빵집에 내리세요.");
     return;
   }
-  if (state.cash < info.cost) {
-    showToast("보유금이 부족합니다.");
-    return;
-  }
   if (state.supplierStock[type] < 2) {
     showToast(`${place.name}의 ${info.label} 재고가 다시 쌓이는 중입니다.`);
     return;
   }
-  state.cash -= info.cost;
   state.localSpend += info.cost;
   state.supplierStock[type] -= 2;
   truck.cargo = {type, qty:2, label:info.label};
@@ -1146,7 +1042,6 @@ function finishDelivery(){
   if (!place || place.id !== order.to) return showToast(`${order.toName}에 도착해야 판매할 수 있습니다.`);
   if (!truck.cargo || truck.cargo.type !== "bread") return showToast("배달할 빵을 싣고 와야 합니다.");
   truck.cargo = null;
-  state.cash += order.pay;
   state.reputation = Math.min(100, state.reputation + 14);
   state.deliveryDone++;
   addBubble(place.x + place.w/2, place.y - 12, `판매 +${formatWon(order.pay)}`, "#2f7d4a");
@@ -1339,6 +1234,14 @@ function updateActionButtons(){
   }
   if(currentDestinationId==="samgyetang"){document.getElementById("restaurantGameBtn").style.display="block";document.getElementById("restaurantDeliverBtn").style.display="block";}
   const q=ensureMissionQuest();
+  if(currentDestinationId==="ginsengVillage"){
+    document.getElementById("farmGameBtn").style.display=q.stage===0?"block":"none";
+    document.getElementById("farmLoadBtn").style.display=q.stage===1&&!truck.cargo?"block":"none";
+  }
+  if(currentDestinationId==="samgyetang"){
+    document.getElementById("restaurantDeliverBtn").style.display=q.stage===2&&truck.cargo?"block":"none";
+    document.getElementById("restaurantGameBtn").style.display=q.stage===3?"block":"none";
+  }
   if(currentDestinationId==="cultureCenter"&&q.stage===4)document.getElementById("cultureMissionBtn").style.display="block";
   if(q.stage===5){
     const c=q.beefTheft,expected=["beefRestaurant","police","station","temple",null,"hyoCenter"][c.step];
@@ -1352,52 +1255,32 @@ function updateActionButtons(){
   if(currentDestinationId==="socialCenter"&&q.stage===6)document.getElementById("socialMissionBtn").style.display="block";
 }
 
+function goToMissionPlace(){
+  const target=missionArrowTarget();
+  if(!target)return;
+  const place=mapDestinations.find(p=>Math.abs(p.x+p.w/2-target.x)<1&&Math.abs(Math.max(p.y+80,110)-target.y)<1);
+  if(place)driveToDestination(place);
+}
 function updateUI(){
-  const near = mapDestinations.find(p=>p.id===currentDestinationId)||null;
-  if(deliveryWarehouse.money!==state.cash){deliveryWarehouse.money=state.cash;saveDeliveryWarehouse();}
-  document.getElementById("topCash").innerText = formatWon(state.cash);
-  const regional=ensureRegionalStats();
-  document.getElementById("happinessText").innerText = `${regional.happiness}/100`;
-  document.getElementById("safetyText").innerText = regional.safety;
-  document.getElementById("welfareText").innerText = regional.welfare;
-  document.getElementById("educationText").innerText = regional.education;
-  document.getElementById("economyText").innerText = regional.economy;
-  document.getElementById("flourText").innerText = state.flour;
-  document.getElementById("milkText").innerText = state.milk;
-  document.getElementById("eggText").innerText = state.egg;
-  document.getElementById("doughText").innerText = state.dough;
-  document.getElementById("breadText").innerText = state.bread;
-  document.getElementById("customerText").innerText = customers.length;
-  document.getElementById("sharedRiceText").innerText=deliveryWarehouse.inventory.rice;
-  document.getElementById("sharedGinsengText").innerText=deliveryWarehouse.inventory.ginseng;
-  document.getElementById("sharedGarlicText").innerText=deliveryWarehouse.inventory.garlic;
-  document.getElementById("restaurantRiceText").innerText=`${deliveryWarehouse.restaurant.rice}/${RESTAURANT_LIMIT}`;
-  document.getElementById("restaurantGinsengText").innerText=`${deliveryWarehouse.restaurant.ginseng}/${RESTAURANT_LIMIT}`;
-  document.getElementById("restaurantGarlicText").innerText=`${deliveryWarehouse.restaurant.garlic}/${RESTAURANT_LIMIT}`;
-  document.getElementById("mixFill").style.width = `${state.mixJob ? state.mixJob.t / state.mixJob.need * 100 : 0}%`;
-  document.getElementById("bakeFill").style.width = `${state.bakeJob ? state.bakeJob.t / state.bakeJob.need * 100 : 0}%`;
-  const activeQuest=ensureMissionQuest(),activeCase=activeQuest.beefTheft;
-  const culpritFound=activeQuest.stage===5&&(activeCase.culpritIdentified||activeCase.step>=5);
-  document.getElementById("taskText").innerText = culpritFound
-    ? BEEF_THEFT_HYO_GOAL
-    : state.task;
-  document.getElementById("logText").innerText = state.log.slice(-3).join("  /  ");
-  document.getElementById("nearHud").innerText = near ? `${near.name} 도착` : "방문지를 클릭하거나 운전하세요";
-  document.getElementById("truckHud").innerText = `트럭 적재: ${truck.cargo ? `${truck.cargo.label} ${truck.cargo.qty}` : "없음"}`;
-  document.getElementById("stageHud").innerText = `미션 ${Math.min(7,ensureMissionQuest().stage+1)}/7 · 주민 증가 ${state.residentsGained}/10명`;
-  document.getElementById("rpgSpeaker").innerText = "오늘의 목표";
-  document.getElementById("rpgLine").innerText = document.getElementById("taskText").innerText;
-  const policeCase=ensureMissionQuest().beefTheft,notebook=document.getElementById("policeNotebook");
-  notebook.style.display=(ensureMissionQuest().stage===5||policeCase.completed)?"block":"none";
-  document.getElementById("clueBag").innerText=policeCase.bag;
-  document.getElementById("clueClothes").innerText=policeCase.clothes;
-  document.getElementById("clueShoes").innerText=policeCase.shoes;
-  document.getElementById("orderText").innerText = state.deliveryOrder ?
-    `${state.deliveryOrder.toName}: 빵 ${state.deliveryOrder.qty}개 배달 주문 · 받을 돈 ${formatWon(state.deliveryOrder.pay)}` :
-    "아직 배달 주문이 없습니다. 빵을 구우면 주문이 들어옵니다.";
+  const q=ensureMissionQuest(),c=q.beefTheft;
+  document.getElementById("taskText").innerText=missionGoalText();
+  document.getElementById("stageHud").innerText=q.completed?"모든 미션 완료":`미션 ${Math.min(7,q.stage+1)} / 7`;
+  const near=mapDestinations.find(p=>p.id===currentDestinationId);
+  document.getElementById("nearHud").innerText=near?near.name:"건물을 터치해 이동하세요";
+  const cargo=document.getElementById("truckHud");
+  cargo.hidden=!truck.cargo;
+  cargo.innerText=truck.cargo?`운송 중 · ${truck.cargo.label}`:"";
+  const target=missionArrowTarget(),next=document.getElementById("nextPlaceBtn");
+  const place=target&&mapDestinations.find(p=>Math.abs(p.x+p.w/2-target.x)<1&&Math.abs(Math.max(p.y+80,110)-target.y)<1);
+  next.hidden=!place||place.id===currentDestinationId;
+  next.innerText=place?`${place.name}로 이동 →`:"";
+  document.getElementById("policeNotebook").style.display=q.stage===5&&c.step>=2?"grid":"none";
+  document.getElementById("clueBag").innerText=c.bag;
+  document.getElementById("clueClothes").innerText=c.clothes;
+  document.getElementById("clueShoes").innerText=c.shoes;
 }
 
-addEventListener("storage",e=>{if(e.key==="yeongjuDeliveryWarehouse"){const fresh=loadDeliveryWarehouse();mergeWarehouseWithoutQuestDowngrade(fresh);ensureMissionQuest();state.cash=deliveryWarehouse.money;state.taxPaid=deliveryWarehouse.taxPaid;state.localSpend=deliveryWarehouse.taxPaid;state.localValue=deliveryWarehouse.localValue;state.reputation=deliveryWarehouse.localValue;state.circulation=deliveryWarehouse.mealCirculation;state.residentsGained=deliveryWarehouse.quest.residents;state.task=missionGoalText();updateUI();}});
+addEventListener("storage",e=>{if(e.key==="yeongjuDeliveryWarehouse"){const fresh=loadDeliveryWarehouse();mergeWarehouseWithoutQuestDowngrade(fresh);ensureMissionQuest();state.taxPaid=deliveryWarehouse.taxPaid;state.localSpend=deliveryWarehouse.taxPaid;state.localValue=deliveryWarehouse.localValue;state.reputation=deliveryWarehouse.localValue;state.circulation=deliveryWarehouse.mealCirculation;state.residentsGained=deliveryWarehouse.quest.residents;state.task=missionGoalText();updateUI();}});
 
 function dialogueFor(place){
   if (!place) return "풍기 인삼 마을을 클릭해 농사하거나 농산물을 실으세요.";
@@ -1452,7 +1335,6 @@ function draw(){
     drawBubbles();
   }
   ctx.restore();
-  drawMiniMap();
 }
 
 function drawMissionArrow(){
@@ -1737,31 +1619,6 @@ function drawBubbles(){
   });
 }
 
-function drawMiniMap(){
-  const sx = miniMap.width / WORLD_W;
-  const sy = miniMap.height / WORLD_H;
-  mctx.clearRect(0,0,miniMap.width,miniMap.height);
-  if(festivalMode&&festivalMapImage.complete&&festivalMapImage.naturalWidth){
-    mctx.drawImage(festivalMapImage,0,0,miniMap.width,miniMap.height);
-    return;
-  }
-  if(mapImage.complete&&mapImage.naturalWidth)mctx.drawImage(mapImage,0,0,miniMap.width,miniMap.height);else{mctx.fillStyle="#274f32";mctx.fillRect(0,0,miniMap.width,miniMap.height)}
-  drawMissionHouses(mctx,sx,sy);
-  const missionTarget=missionArrowTarget();
-  if(missionTarget){
-    const mx=missionTarget.x*sx,my=missionTarget.y*sy;
-    mctx.fillStyle="#e60012";
-    mctx.strokeStyle="#fff";
-    mctx.lineWidth=1.5;
-    mctx.beginPath();
-    mctx.moveTo(mx,my);
-    mctx.lineTo(mx-6,my-10);
-    mctx.lineTo(mx+6,my-10);
-    mctx.closePath();mctx.fill();mctx.stroke();
-  }
-  mctx.fillStyle = "#e84b3c";
-  mctx.fillRect(truck.x*sx-3, truck.y*sy-3, 6, 6);
-}
 
 function gameLoop(now){
   const current=performance.now();
@@ -1840,6 +1697,6 @@ if(new URLSearchParams(location.search).get("consultingComplete") === "1"){
 }
 requestAnimationFrame(function smoothLoop(now){gameLoop(now);requestAnimationFrame(smoothLoop)});
 </script>
-<script src="mission-guidance.js"></script><script src="mobile.js"></script>
+<script src="mission-guidance.js?v=20261203"></script><script src="mobile.js?v=20261203"></script>
 </body>
 </html>
