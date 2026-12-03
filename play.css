@@ -22,7 +22,7 @@ html[data-page="index"] #game{display:block;width:100%;height:auto;aspect-ratio:
 html[data-page="index"] .action-row{position:static;transform:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:stretch;padding:0 12px 12px;background:white;width:auto}
 html[data-page="index"] .action-row:not(:has(button[style*="block"])){display:none}
 html[data-page="index"] .action-row button{flex:1;padding:12px;min-height:48px;border:0;border-radius:10px;background:#32664a;color:white;box-shadow:none;font-size:16px;line-height:1.4}
-html[data-page="index"] .rpg-dialog{position:static;transform:none;margin:0;padding:14px;border:0;border-top:1px solid #d9e4db;box-shadow:none;background:#f4f8f1;max-height:none;min-height:0}
+html[data-page="index"] .rpg-dialog{position:static;transform:none;margin:0;padding:14px;border:1px solid #d9e4db;border-radius:12px;box-shadow:none;background:#f4f8f1;max-height:none;min-height:0}
 html[data-page="index"] .rpg-dialog summary{font-size:15px}
 html[data-page="index"] .rpg-dialog p{font-size:16px;line-height:1.65}
 html[data-page="index"] .case-notebook{grid-template-columns:1fr;gap:6px;padding:14px;background:#fff8e8;border:1px solid #e9dfc7;border-radius:12px;font-size:14px;line-height:1.5}

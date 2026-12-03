@@ -296,7 +296,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
 @media(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}.wrap{height:auto;min-height:100dvh}.layout{display:flex;flex-direction:column;flex:none}.game-wrap{height:70dvh;min-height:480px;flex:none}.side{height:auto;overflow:visible;display:grid;grid-template-rows:none;grid-auto-rows:max-content}.section-toggle{font-size:14px;padding:9px}.fold-content{padding:9px}.task-card,.log,.inv,.stat{font-size:13px}.rpg-dialog summary{font-size:17px}.rpg-dialog p{font-size:16px}.rpg-dialog{left:8px;right:8px;bottom:8px;padding:10px}.side>.fold-section:first-child .section-toggle{font-size:19px}#taskText{font-size:19px;min-height:100px}.log{height:100px}}
 </style>
 <link rel="stylesheet" href="mobile.css?v=20261203">
-<link rel="stylesheet" href="play.css?v=20261203-kitchen2">
+<link rel="stylesheet" href="play.css?v=20261203-investigation">
 </head>
 <body>
 <div class="toast" id="toast"></div>
@@ -362,10 +362,9 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
         <button id="policeChaseBtn" onclick="chaseCulpritToHyoCenter()">효문화진흥원으로 추적하기</button>
         <button id="socialMissionBtn" onclick="openSocialConsultingGame()">컨설팅 받기</button>
       </div>
-      <details class="rpg-dialog" hidden open>
-        <summary id="rpgSpeaker">오늘의 목표</summary>
-        <p id="rpgLine">공동 저장고에서 판매할 농산물을 실으세요.</p>
-      </details>
+      <div id="policeNotebook" class="case-notebook" style="display:none">
+        <strong>수사 단서</strong><div>가방 <b id="clueBag">?</b></div><div>옷 <b id="clueClothes">?</b></div><div>신발 <b id="clueShoes">?</b></div>
+      </div>
     </section>
 
     <aside class="side">
@@ -374,9 +373,10 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
         <p id="taskText"></p>
         <button id="nextPlaceBtn" class="next-place" onclick="goToMissionPlace()">목표 장소로 이동</button>
       </section>
-      <div id="policeNotebook" class="case-notebook" style="display:none">
-        <strong>수사 단서</strong><div>가방 <b id="clueBag">?</b></div><div>옷 <b id="clueClothes">?</b></div><div>신발 <b id="clueShoes">?</b></div>
-      </div>
+      <details class="rpg-dialog" hidden open>
+        <summary id="rpgSpeaker">오늘의 목표</summary>
+        <p id="rpgLine">공동 저장고에서 판매할 농산물을 실으세요.</p>
+      </details>
     </aside>
   </main>
 </div>
@@ -704,7 +704,6 @@ function showCaseDialogue(speaker,line){
   const dialog=document.querySelector(".rpg-dialog");dialog.hidden=false;dialog.open=true;
   document.getElementById("rpgSpeaker").innerText=speaker;
   document.getElementById("rpgLine").innerText=line;
-  showToast(line);
 }
 
 function chaseCulpritToHyoCenter(){
@@ -725,6 +724,7 @@ const investigationCitizens=[
 function isCulpritCitizen(n){return n.slot===ensureMissionQuest().beefTheft.culpritSlot;}
 function citizenPosition(n,now=Date.now()){
   const c=ensureMissionQuest().beefTheft;
+  if(isSuspectSelection())return {x:270+n.slot*115,y:320};
   if(isCulpritCitizen(n)&&c.culpritIdentified&&c.step===5){
     return {x:260,y:430};
   }
@@ -733,8 +733,6 @@ function citizenPosition(n,now=Date.now()){
 function selectInvestigationCitizen(citizen){
   const q=ensureMissionQuest(),c=q.beefTheft;
   if(q.stage!==5||c.step!==4||currentDestinationId!=="sosu")return;
-  const pos=citizenPosition(citizen);
-  if(dist(truck.x,truck.y,pos.x,pos.y)>175)return showToast("시민에게 조금 더 가까이 이동해 주세요.");
   if(!isCulpritCitizen(citizen))return showCaseDialogue(citizen.label,"단서와 일치하지 않는 사람입니다.");
   markCulpritFound();
   addLog("소수서원 수사 완료 · 단서와 일치하는 범인을 찾았습니다.");
@@ -1266,7 +1264,7 @@ function updateUI(){
   document.getElementById("taskText").innerText=missionGoalText();
   document.getElementById("stageHud").innerText=q.completed?"모든 미션 완료":`미션 ${Math.min(7,q.stage+1)} / 7`;
   const near=mapDestinations.find(p=>p.id===currentDestinationId);
-  document.getElementById("nearHud").innerText=near?near.name:"건물을 터치해 이동하세요";
+  document.getElementById("nearHud").innerText=isSuspectSelection()?"소수서원 · 시민을 터치해 선택하세요":near?near.name:"건물을 터치해 이동하세요";
   const cargo=document.getElementById("truckHud");
   cargo.hidden=!truck.cargo;
   cargo.innerText=truck.cargo?`운송 중 · ${truck.cargo.label}`:"";
@@ -1323,21 +1321,25 @@ function draw(){
   const cam = camera();
   ctx.clearRect(0,0,W,H);
   ctx.save();
+  ctx.scale(cam.zoom,cam.zoom);
   ctx.translate(-cam.x,-cam.y);
   drawWorld();
   if(!festivalMode){
     drawPlaces();
-    drawCustomers();
+    if(!isSuspectSelection())drawCustomers();
     drawInvestigationCitizens();
     drawMissionArrow();
-    drawTruck();
-    drawTarget();
-    drawBubbles();
+    if(!isSuspectSelection()){
+      drawTruck();
+      drawTarget();
+      drawBubbles();
+    }
   }
   ctx.restore();
 }
 
 function drawMissionArrow(){
+  if(isSuspectSelection())return;
   const target=missionArrowTarget();
   if(!target)return;
   const bob=Math.sin(performance.now()/180)*8;
@@ -1402,8 +1404,25 @@ function drawInvestigationCitizens(){
   }
 }
 
+function isSuspectSelection(){
+  const q=ensureMissionQuest();
+  return !festivalMode&&q.stage===5&&q.beefTheft.step===4&&currentDestinationId==="sosu";
+}
 function camera(){
-  return {x:0,y:0};
+  if(isSuspectSelection()){
+    const zoom=4.2;
+    return {x:385-W/zoom/2,y:320-H/zoom/2,zoom};
+  }
+  return {x:0,y:0,zoom:1};
+}
+function pointerWorldPoint(e){
+  const rect=canvas.getBoundingClientRect(),cam=camera();
+  return {x:(e.clientX-rect.left)/rect.width*W/cam.zoom+cam.x,y:(e.clientY-rect.top)/rect.height*H/cam.zoom+cam.y};
+}
+function suspectAtPoint(x,y){
+  const rect=canvas.getBoundingClientRect(),zoom=camera().zoom;
+  const halfWidth=Math.max(28,22*W/(rect.width*zoom));
+  return investigationCitizens.find(n=>{const p=citizenPosition(n);return Math.abs(x-p.x)<=halfWidth&&y>=p.y-54&&y<=p.y+30;});
 }
 
 function drawWorld(){
@@ -1630,14 +1649,12 @@ function gameLoop(now){
 
 canvas.addEventListener("click", e => {
   canvas.focus();
-  const rect = canvas.getBoundingClientRect();
-  const cam = camera();
-  const x = (e.clientX - rect.left) / rect.width * W + cam.x;
-  const y = (e.clientY - rect.top) / rect.height * H + cam.y;
+  const {x,y}=pointerWorldPoint(e);
   const policeCase=ensureMissionQuest().beefTheft;
   if(ensureMissionQuest().stage===5&&policeCase.step===4&&currentDestinationId==="sosu"){
-    const clicked=investigationCitizens.find(n=>{const p=citizenPosition(n);return dist(x,y,p.x,p.y)<25;});
-    if(clicked){selectInvestigationCitizen(clicked);return;}
+    const clicked=suspectAtPoint(x,y);
+    if(clicked)selectInvestigationCitizen(clicked);
+    return;
   }
   const hyoDestination=place=>place&&x>=place.x&&x<=place.x+place.w&&y>=place.y&&y<=place.y+place.h;
   const priorityHyo=ensureMissionQuest().stage===5&&policeCase.step===5?mapDestinations.find(p=>p.id==="hyoCenter"):null;
@@ -1646,7 +1663,7 @@ canvas.addEventListener("click", e => {
   else showToast("지도에 표시된 장소를 클릭해 주세요.");
 });
 canvas.addEventListener("pointerdown",()=>canvas.focus());
-canvas.addEventListener("mousemove",e=>{const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*W,y=(e.clientY-rect.top)/rect.height*H;canvas.style.cursor=mapDestinations.some(p=>x>=p.x&&x<=p.x+p.w&&y>=p.y&&y<=p.y+p.h)?"pointer":"default"});
+canvas.addEventListener("mousemove",e=>{const {x,y}=pointerWorldPoint(e);canvas.style.cursor=(isSuspectSelection()?suspectAtPoint(x,y):mapDestinations.some(p=>x>=p.x&&x<=p.x+p.w&&y>=p.y&&y<=p.y+p.h))?"pointer":"default";});
 window.addEventListener("keydown", e => {
   if(e.key === "Escape"){
     e.preventDefault();
