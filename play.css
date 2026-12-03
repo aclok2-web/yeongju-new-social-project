@@ -45,6 +45,10 @@ html[data-page="chickensoup"] .panel{border:1px solid #d9e4db;border-radius:12px
 html[data-page="chickensoup"] .panel h3{font-size:16px;margin:0 0 8px}
 html[data-page="chickensoup"] .banner{display:none}
 html[data-page="chickensoup"] .card{border:0;border-radius:18px;box-shadow:0 12px 40px #0002}
+html[data-page="chickensoup"] .kitchen-viewport{width:100%;overflow:hidden}
+html[data-page="chickensoup"] .side>.mobile-menu{margin:12px 0 0;padding-top:12px;border-top:1px solid #d9e4db}
+html[data-page="chickensoup"] .side>.panel:first-child{padding:12px;border:1px solid #d9e4db;background:#fff}
+html[data-page="chickensoup"] .side>.panel:first-child h3{font-size:16px}
 html[data-page="ai learn"] .app,html[data-page="declare"] .paper{border-radius:16px;box-shadow:none}
 @media(max-width:900px),(pointer:coarse){
  html[data-page="index"] .wrap{padding:12px;gap:12px}
@@ -58,4 +62,8 @@ html[data-page="ai learn"] .app,html[data-page="declare"] .paper{border-radius:1
  html[data-page="chickensoup"] .kitchen-actions button{border:0;border-radius:10px;background:#32664a;color:#fff;box-shadow:none}
  html[data-page="chickensoup"] .goal-guide span{font-size:12px;padding:3px 6px;max-width:210px}
  html[data-page="chickensoup"] .goal-guide b{font-size:26px!important}
+}
+@media(max-width:900px) and (orientation:portrait),(pointer:coarse) and (orientation:portrait){
+ html[data-page="chickensoup"] .kitchen-viewport{aspect-ratio:1/1}
+ html[data-page="chickensoup"] .kitchen-viewport canvas{width:153.846154%;height:100%;max-width:none;max-height:none;aspect-ratio:1000/650}
 }

@@ -48,7 +48,9 @@
     if(file==='chickensoup.html'){
       if(visible(document.querySelector('#intro:not(.hidden)')))return [];
       if(visible(document.querySelector('#end:not(.hidden)')))return [dom('#end button','배달앱으로 돌아가기')];
-      if(!playing)return [dom('#pause button','재개하기')];return players.map(station);
+      if(!playing)return [dom('#pause button','재개하기')];
+      const viewport=document.querySelector('.kitchen-viewport');
+      return players.filter(p=>!p.bot&&(!viewport?.dataset.activePlayer||p.id===Number(viewport.dataset.activePlayer)+1)).map(station);
     }
     if(file==='tycoon.html'){
       const {target,label}=farmMissionTarget();
@@ -73,7 +75,15 @@
   }
   function refresh(){
     try{const ts=targets().filter(Boolean);while(markers.length<ts.length){const el=document.createElement('div');el.className='goal-guide';el.innerHTML='<span></span><b>⬇</b>';document.body.append(el);markers.push(el);}
-      markers.forEach((el,i)=>{const t=ts[i];el.style.display=t?'block':'none';if(!t)return;el.firstChild.textContent=t.label;const w=el.offsetWidth;el.style.left=Math.max(4,Math.min(innerWidth-w-4,t.x-w/2))+'px';el.style.top=Math.max(2,t.y-78)+'px';});
+      markers.forEach((el,i)=>{
+        const t=ts[i];el.style.display=t?'block':'none';if(!t)return;
+        el.firstChild.textContent=t.label;
+        const w=el.offsetWidth,left=Math.max(4,Math.min(innerWidth-w-4,t.x-w/2));
+        el.style.left=left+'px';
+        el.style.top=Math.max(2,t.y-el.offsetHeight)+'px';
+        // Keep the arrow over its target even when its label is clamped to the screen edge.
+        el.lastChild.style.transform=`translateX(${t.x-left-w/2}px)`;
+      });
     }catch(e){console.error('미션 안내 오류',e);}
     requestAnimationFrame(refresh);
   }refresh();

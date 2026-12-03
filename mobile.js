@@ -13,16 +13,24 @@
   const back=document.createElement('a');back.href=base;back.textContent='체험 지도로 돌아가기';nav.append(back);
   if(page === 'chickensoup'){
    const pause=document.createElement('button');pause.textContent='잠시 멈추기';pause.onclick=()=>{if(typeof togglePause==='function')togglePause()};nav.append(pause);
-   document.querySelector('.side')?.prepend(nav);
+   document.querySelector('.recipe')?.after(nav);
    const solo=document.querySelector('#intro .modes button:last-child');
    if(solo){solo.textContent='혼자 체험 · AI와 협동';solo.parentElement.prepend(solo)}
    let activePlayer=0;
+   const viewport=document.querySelector('.kitchen-viewport');
+   const showPlayerRoom=()=>{
+    if(!viewport)return;
+    viewport.dataset.activePlayer=String(activePlayer);
+    viewport.scrollLeft=activePlayer===0?0:viewport.scrollWidth-viewport.clientWidth;
+   };
+   if(viewport)new ResizeObserver(showPlayerRoom).observe(viewport);
+   showPlayerRoom();
    const selector=document.createElement('div');selector.className='touch-player-selector';selector.hidden=true;
    const mapping=[['w','a','s','d'],['ArrowUp','ArrowLeft','ArrowDown','ArrowRight']];
    const directions=['.move-up','.move-left','.move-down','.move-right'];
    for(let i=0;i<2;i++){
     const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'P 조작';b.setAttribute('aria-pressed',String(i===0));
-    b.onclick=()=>{keys.clear();activePlayer=i;selector.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));directions.forEach((sel,j)=>document.querySelector(sel).dataset.move=mapping[i][j]);renderInteractionHint()};selector.append(b);
+    b.onclick=()=>{keys.clear();activePlayer=i;showPlayerRoom();selector.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));directions.forEach((sel,j)=>document.querySelector(sel).dataset.move=mapping[i][j]);renderInteractionHint()};selector.append(b);
    }
    document.querySelector('.kitchen-controls')?.prepend(selector);
    document.querySelectorAll('#intro .modes button').forEach(b=>b.addEventListener('click',()=>{selector.hidden=mode!=='duo'}));
