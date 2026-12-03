@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="star">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>사회적 가치 모으기 게임</title>
   <style>
     * { box-sizing: border-box; }
@@ -141,6 +141,7 @@
     }
     @media (max-height:600px) {.game-wrap{height:100dvh}.topbar{font-size:11px}canvas{max-height:55dvh}.info{display:none}.notice{font-size:9px}.controls{grid-template-rows:repeat(2,30px)}}
   </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <div class="game-wrap">
@@ -514,5 +515,6 @@
 
     draw();
   </script>
-<script src="mission-guidance.js"></script></body>
+<script src="mission-guidance.js"></script><script src="mobile.js"></script>
+</body>
 </html>

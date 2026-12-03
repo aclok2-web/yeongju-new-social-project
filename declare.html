@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-page="declare">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>영주 사회적경제 선언문</title>
 <style>
 *{box-sizing:border-box}
@@ -180,6 +180,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #2f4923}
 }
 @media(max-height:700px) and (min-width:821px){.wrap{padding:8px 14px}.hero{padding:3px}.hero .ribbon{padding:4px 10px;font-size:11px}.hero h1{font-size:32px;padding:6px 14px;margin:6px auto}.hero p{font-size:11px;padding:4px 10px}.panel{margin-top:5px;gap:8px;grid-template-columns:180px 1fr}.guide{padding:8px}.guide h3{font-size:15px}.guide p{font-size:10px;line-height:1.35}.step{padding:5px;font-size:9px}.paper{padding:12px}.paper-title{font-size:24px;margin-bottom:8px}.declaration{min-height:120px;padding:10px;font-size:17px;line-height:1.55}.input-help{margin:7px 0;font-size:10px}input{padding:8px;font-size:12px}button{padding:7px 12px;font-size:11px}.stats{margin-top:7px}.stat{padding:5px;font-size:10px}.stat b{font-size:14px}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <div class="scene"></div>
@@ -336,5 +337,6 @@ answer.addEventListener("keydown",e=>{
   if(e.key==="Enter"){e.preventDefault();submit();}
 });
 </script>
-<script src="mission-guidance.js"></script></body>
+<script src="mission-guidance.js"></script><script src="mobile.js"></script>
+</body>
 </html>

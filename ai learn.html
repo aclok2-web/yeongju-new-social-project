@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="ai learn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>AI 직무교육 · 일자리 창출 게임</title>
   <style>
     *{box-sizing:border-box} body{margin:0;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;background:#111827;color:#f9fafb;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -32,6 +32,7 @@ body{align-items:flex-start;padding:14px}
 .intro-video{overflow-y:auto}.intro-actions{flex-shrink:0}
 @media(max-width:650px){body{padding:6px}.app{max-height:none}.content{padding:12px}.story{font-size:13px}.mission{padding:12px}.guide{font-size:13px}.example{font-size:13px}.step{font-size:12px}textarea{min-height:130px;font-size:16px}.game-frame{height:540px}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <div class="intro-video" id="introVideo">
@@ -69,7 +70,7 @@ body{align-items:flex-start;padding:14px}
 </div>
 <script>
 const introPlayer=document.getElementById('introPlayer'),introStartBtn=document.getElementById('introStartBtn');
-function closeIntroVideo(){introPlayer.pause();document.getElementById('introVideo').classList.add('hidden');setTimeout(()=>document.getElementById('input').focus(),50)}
+function closeIntroVideo(){introPlayer.pause();document.getElementById('introVideo').classList.add('hidden');if(!matchMedia('(pointer:coarse)').matches && innerWidth>900)setTimeout(()=>document.getElementById('input').focus(),50)}
 introPlayer.addEventListener('ended',()=>{introStartBtn.classList.remove('hidden');document.querySelector('.intro-skip').classList.add('hidden')});
 function completeCultureMission(){
   try{
@@ -100,5 +101,6 @@ function loadStage(){const s=stages[current];$('title').textContent=s.title;$('g
 function check(){const target=stages[current].text,typed=input.value;let correct=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])correct++;const progress=Math.min(100,Math.round(typed.length/target.length*100));const accuracy=typed.length?Math.round(correct/typed.length*100):100;$('progress').textContent=progress+'%';$('accuracy').textContent=accuracy+'%';$('chars').textContent=typed.length;const exact=normalize(typed)===normalize(target);submit.disabled=typed.trim().length===0;if(exact){$('status').className='status ok';$('status').textContent='정확하게 입력했습니다! 결과를 생성하세요.';input.className='textarea-ok'}else if(typed.length>0&&target.slice(0,typed.length)!==typed){$('status').className='status bad';$('status').textContent='예시와 다른 글자가 있지만 결과 생성과 다음 단계 진행이 가능합니다.';input.className='textarea-bad'}else{$('status').className='status info';$('status').textContent='계속 입력하거나 결과 생성을 눌러 진행하세요.';input.className=''}}
 input.addEventListener('input',check);$('resetBtn').onclick=()=>{input.value='';check();input.focus()};submit.onclick=()=>{const s=stages[current];result.innerHTML=s.result+`<p><b>이 단계의 직무 역량을 습득했습니다!</b></p>`;result.className='result show';input.disabled=true;submit.classList.add('hidden');next.classList.remove('hidden');next.textContent=current===stages.length-1?'직무교육 수료하기':'다음 직무교육';next.scrollIntoView({behavior:'smooth',block:'center'})};next.onclick=()=>{if(current<stages.length-1){current++;loadStage()}else{completeCultureMission();$('game').classList.add('hidden');$('story').classList.add('hidden');document.querySelector('.steps').classList.add('hidden');$('ending').classList.remove('hidden')}};loadStage();
 </script>
-<script src="mission-guidance.js"></script></body>
+<script src="mission-guidance.js"></script><script src="mobile.js"></script>
+</body>
 </html>

@@ -1,0 +1,160 @@
+/* Mobile layout shared by the original Yeongju experiences. */
+html{ -webkit-text-size-adjust:100%; scroll-padding-bottom:24px }
+button,a,input,textarea,summary{ -webkit-tap-highlight-color:transparent }
+button,a,summary{touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #267ac6;outline-offset:3px}
+.mobile-destinations,.mobile-menu{display:none}
+.touch-player-selector[hidden]{display:none!important}
+@media (max-width:900px), (pointer:coarse){
+ html,body{max-width:100%;overscroll-behavior-x:none}
+ button,input,textarea,select{font-size:16px}
+ button{min-height:44px}
+ video{max-width:100%;height:auto}
+ .goal-guide{max-width:calc(100vw - 16px);font-size:14px!important}
+ .goal-guide span{white-space:normal!important;overflow-wrap:anywhere;line-height:1.35}
+ .goal-guide b{font-size:30px!important;line-height:32px!important}
+ .mobile-menu{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+ .mobile-menu a,.mobile-menu button{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid #1e5038;border-radius:8px;background:#fff;color:#1e5038;padding:8px 12px;font-size:14px;font-weight:800;text-decoration:none}
+ html[data-page="index"] body{height:auto;min-height:100dvh;overflow:auto}
+ html[data-page="index"] .wrap{height:auto;min-height:100dvh;width:100%;padding:8px;gap:8px}
+ html[data-page="index"] header{padding:10px;gap:8px;align-items:flex-start;border-width:2px}
+ html[data-page="index"] h1{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+ html[data-page="index"] header>div:first-child{min-width:0;flex:1}
+ html[data-page="index"] .cash-badge{min-width:90px;padding:6px;border-width:2px}
+ html[data-page="index"] .cash-badge span{font-size:14px}
+ html[data-page="index"] .cash-badge strong{font-size:18px}
+ html[data-page="index"] .layout{display:flex;flex-direction:column;flex:none;gap:10px}
+ html[data-page="index"] .game-wrap{height:auto;min-height:0;flex:none;display:flex;flex-direction:column;border-width:2px;overflow:hidden}
+ html[data-page="index"] #game{width:100%;height:auto;aspect-ratio:3/2;flex:none;outline:none}
+ html[data-page="index"] .hud{position:static;display:flex;gap:6px;padding:8px;justify-content:flex-start;background:#e7efdf}
+ html[data-page="index"] .hudbox{font-size:14px;line-height:1.4;box-shadow:none;border-width:1px;padding:6px;max-width:100%;overflow-wrap:anywhere}
+ html[data-page="index"] .action-row{position:static;transform:none;padding:8px;gap:8px;background:#e7efdf}
+ html[data-page="index"] .action-row:empty{display:none}
+ html[data-page="index"] .action-row button{font-size:16px;min-height:48px;flex:1 1 145px;padding:10px;box-shadow:none;border-width:2px}
+ html[data-page="index"] .rpg-dialog{position:static;min-height:0;max-height:none;overflow:visible;transform:none;margin:0;padding:12px;box-shadow:none;border:0;border-top:2px solid #203428}
+ html[data-page="index"] .rpg-dialog summary{font-size:16px;min-height:36px}
+ html[data-page="index"] .rpg-dialog p{font-size:16px;line-height:1.6}
+ html[data-page="index"] .rpg-dialog summary::after{font-size:14px}
+ html[data-page="index"] .side{height:auto;min-width:0;padding:8px;overflow:visible;display:grid;grid-template-rows:none;grid-auto-rows:max-content;gap:8px;border-width:2px}
+ html[data-page="index"] .section-toggle,html[data-page="index"] .side>.fold-section:first-child .section-toggle{font-size:16px;padding:10px;border-bottom-width:1px;min-height:48px}
+ html[data-page="index"] .section-toggle::after{font-size:14px}
+ html[data-page="index"] .fold-content{padding:10px}
+ html[data-page="index"] #taskText{font-size:16px;min-height:0;padding:10px;line-height:1.6}
+ html[data-page="index"] .task-card,html[data-page="index"] .inv,html[data-page="index"] .stat{font-size:14px;line-height:1.5}
+ html[data-page="index"] .log{font-size:14px;line-height:1.6;height:120px;overflow:auto}
+ html[data-page="index"] .start,html[data-page="index"] .small-btn{font-size:16px;padding:12px}
+ html[data-page="index"] .modal{padding:12px}
+ html[data-page="index"] .modal-content{padding:16px;width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+ html[data-page="index"] .modal-content h2{font-size:22px;line-height:1.4}
+ html[data-page="index"] .intro-hint,html[data-page="index"] .project-credit{font-size:14px}
+ html[data-page="index"] .intro-video{max-height:48dvh}
+ html[data-page="index"] .auto-toggle{position:static;align-self:flex-end;margin:6px;font-size:14px}
+ .mobile-destinations{display:block;margin:0;background:#edf5e9;color:#203428;border-top:2px solid #203428;padding:8px}
+ .mobile-destinations summary{font-weight:900;min-height:44px;display:flex;align-items:center;font-size:16px;cursor:pointer}
+ .mobile-destinations p{font-size:14px;line-height:1.5;margin:4px 0 10px}
+ .mobile-destinations .place-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mobile-destinations button{font-size:14px;font-weight:800;line-height:1.5;min-height:48px;border:2px solid #45664a;background:white;border-radius:8px;color:#203428;padding:8px;overflow-wrap:anywhere}
+ .mobile-destinations button[aria-current="location"]{background:#2f7d4a;color:white;border-color:#203428}
+ /* Kitchen: the map, controls and readable task list stay in normal flow. */
+ html[data-page="chickensoup"] .top{height:auto;min-height:58px;padding:10px;gap:8px}
+ html[data-page="chickensoup"] .top h1{font-size:19px;line-height:1.4}
+ html[data-page="chickensoup"] .stat{font-size:14px}
+ html[data-page="chickensoup"] .wrap{display:flex;flex-direction:column;padding:8px;gap:12px;min-height:0}
+ html[data-page="chickensoup"] .stage{width:100%;overflow:visible}
+ html[data-page="chickensoup"] .stage canvas{width:100%;height:auto;max-height:none;aspect-ratio:1000/650;touch-action:none}
+ html[data-page="chickensoup"] .kitchen-controls{position:sticky;bottom:0;z-index:10;padding:10px 8px calc(10px + env(safe-area-inset-bottom));gap:10px;border-top:2px solid #77cda8;flex-wrap:wrap}
+ html[data-page="chickensoup"] .move-pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px}
+ html[data-page="chickensoup"] .move-pad button{min-width:44px;min-height:44px;font-size:22px}
+ html[data-page="chickensoup"] .kitchen-actions{flex:1;min-width:120px;gap:6px}
+ html[data-page="chickensoup"] .kitchen-actions button{font-size:14px;min-height:46px;padding:8px}
+ html[data-page="chickensoup"] #interactionHint{font-size:14px;line-height:1.4}
+ html[data-page="chickensoup"] .side{display:flex;width:100%;gap:10px}
+ html[data-page="chickensoup"] .panel h3{font-size:18px}
+ html[data-page="chickensoup"] .order{font-size:18px;line-height:1.6}
+ html[data-page="chickensoup"] .step,html[data-page="chickensoup"] .controls{font-size:16px;line-height:1.6}
+ html[data-page="chickensoup"] .banner,html[data-page="chickensoup"] .log{font-size:14px;line-height:1.5}
+ html[data-page="chickensoup"] .card p{font-size:16px;line-height:1.6}
+ html[data-page="chickensoup"] .modes{grid-template-columns:1fr}
+ html[data-page="chickensoup"] .modes button{font-size:16px;min-height:48px}
+ /* Farm: full-size touch targets; fixed controls never share the action area. */
+ html[data-page="tycoon"] .mobile-pad{left:max(10px,env(safe-area-inset-left))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:none!important;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:4px}
+ html[data-page="tycoon"] .mobile-pad button{width:48px;height:48px;min-height:48px;font-size:22px}
+ html[data-page="tycoon"] .hud{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;gap:6px;grid-template-columns:1fr}
+ html[data-page="tycoon"] .title-card{padding:10px;border-radius:10px}
+ html[data-page="tycoon"] .title-card h1{font-size:18px}
+ html[data-page="tycoon"] .wallet{padding:8px;max-width:100%;width:max-content}
+ html[data-page="tycoon"] .money{font-size:20px}
+ html[data-page="tycoon"] .wallet small{font-size:14px;line-height:1.5}
+ html[data-page="tycoon"] .map-zoom-controls{left:auto;right:8px;top:145px;transform:none;gap:5px;padding:6px}
+ html[data-page="tycoon"] .map-zoom-controls button{width:44px;height:44px}
+ html[data-page="tycoon"] .map-zoom-controls output{font-size:14px}
+ html[data-page="tycoon"] #plantActionBtn{bottom:calc(176px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px);font-size:16px!important;padding:12px 20px!important;min-height:48px}
+ html[data-page="tycoon"] #storageActions{bottom:calc(176px + env(safe-area-inset-bottom))!important;width:calc(100vw - 24px);flex-wrap:wrap;gap:8px!important}
+ html[data-page="tycoon"] #storageActions button{padding:10px 12px!important;font-size:16px!important;min-height:48px}
+ html[data-page="tycoon"] .toast{width:max-content;max-width:calc(100vw - 24px);white-space:normal;overflow-wrap:anywhere;bottom:340px;font-size:14px;line-height:1.5}
+ /* Education and typing: keyboard-safe scrolling, without forced input focus. */
+ html[data-page="ai learn"] body{padding:8px;align-items:flex-start;min-height:100dvh;font-size:16px}
+ html[data-page="ai learn"] .app{width:100%;max-height:none}
+ html[data-page="ai learn"] header{padding:16px 12px}
+ html[data-page="ai learn"] h1{font-size:21px;line-height:1.4}
+ html[data-page="ai learn"] .sub,html[data-page="ai learn"] .step{font-size:14px;line-height:1.5}
+ html[data-page="ai learn"] .content,html[data-page="ai learn"] .mission{padding:12px}
+ html[data-page="ai learn"] .story,html[data-page="ai learn"] .guide,html[data-page="ai learn"] .example{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+ html[data-page="ai learn"] textarea{font-size:16px;min-height:150px;padding:12px;scroll-margin:20px}
+ html[data-page="ai learn"] button{font-size:16px;padding:12px;min-height:48px}
+ html[data-page="ai learn"] .game-frame{width:100%;height:620px;max-height:none}
+ html[data-page="ai learn"] .intro-video{padding:12px;overflow:auto;max-height:100dvh}
+ html[data-page="ai learn"] .intro-video video{max-height:52dvh}
+ html[data-page="declare"] body{overflow-y:auto;font-size:16px}
+ html[data-page="declare"] input,html[data-page="declare"] textarea{font-size:16px!important;scroll-margin:20px}
+ html[data-page="declare"]{height:auto;overflow:auto}
+ html[data-page="declare"] body{height:auto;min-height:100dvh}
+ html[data-page="declare"] .scene:after{background:rgba(246,250,237,.88)}
+ html[data-page="declare"] .wrap{width:100%;height:auto;min-height:100dvh;padding:10px;overflow:visible}
+ html[data-page="declare"] .hero{padding:8px 0 16px}
+ html[data-page="declare"] .hero .ribbon{font-size:14px;padding:8px 12px;line-height:1.4}
+ html[data-page="declare"] .hero h1{width:auto;font-size:28px;line-height:1.3;letter-spacing:-1px;padding:12px;margin:14px 0}
+ html[data-page="declare"] .hero p{font-size:14px;line-height:1.5;padding:8px}
+ html[data-page="declare"] .panel{display:flex;flex-direction:column;gap:12px;margin:0}
+ html[data-page="declare"] .paper{order:0;padding:16px 12px}
+ html[data-page="declare"] .guide{order:1;padding:14px}
+ html[data-page="declare"] .guide h3{font-size:18px}
+ html[data-page="declare"] .guide p,html[data-page="declare"] .step{font-size:14px;line-height:1.6;padding:8px}
+ html[data-page="declare"] .paper-title{font-size:22px;line-height:1.4;padding:10px;margin-bottom:18px}
+ html[data-page="declare"] .paper-title,html[data-page="declare"] .start-card p{word-break:keep-all;overflow-wrap:break-word}
+ html[data-page="declare"] .start-card p{font-size:16px;line-height:1.8}
+ html[data-page="declare"] button{font-size:16px;min-height:48px;padding:12px;max-width:100%;white-space:normal}
+ html[data-page="declare"] .declaration{font-size:20px;line-height:1.8;padding:14px 10px;min-height:0}
+ html[data-page="declare"] .input-help{font-size:14px;line-height:1.6;margin:12px 0}
+ html[data-page="declare"] input{width:100%;padding:12px;min-height:48px}
+ html[data-page="declare"] .controls{gap:10px}
+ html[data-page="declare"] .controls button{width:100%}
+ html[data-page="declare"] .stat{font-size:14px;padding:8px 2px}
+ html[data-page="declare"] .stat b{font-size:18px}
+ html[data-page="declare"] .final-declare{font-size:16px;line-height:1.8;padding:12px}
+ html[data-page="declare"] .badge{font-size:14px;padding:8px}
+ .touch-player-selector{flex-basis:100%;display:flex;gap:8px}
+ .touch-player-selector button{min-height:44px;border:2px solid #91c7ba;background:#eaf8f1;color:#173847;border-radius:8px;font-size:14px;font-weight:800;padding:8px 14px}
+ .touch-player-selector button[aria-pressed="true"]{background:#f5ce65;border-color:#f5ce65}
+ /* Value game keeps its original 16:10 drawing coordinates. */
+ html[data-page="star"] body{overflow-y:auto;padding:12px;align-items:flex-start;min-height:100dvh}
+ html[data-page="star"] .game-wrap{width:100%;height:auto;min-height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+ html[data-page="star"] .topbar{font-size:16px;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+ html[data-page="star"] canvas{width:100%;height:auto;aspect-ratio:16/10;max-height:none;flex:none}
+ html[data-page="star"] .info,html[data-page="star"] .notice{font-size:14px;line-height:1.5}
+ html[data-page="star"] .controls{display:grid;width:auto;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;margin:12px auto}
+ html[data-page="star"] .btn{min-height:48px;font-size:24px}
+ html[data-page="star"] .card{padding:20px;max-height:calc(100dvh - 24px);overflow:auto}
+ html[data-page="star"] .card h1{font-size:24px}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:550px){
+ html[data-page="tycoon"] .hud{grid-template-columns:1fr auto;pointer-events:none}
+ html[data-page="tycoon"] .wallet small{font-size:14px}
+ html[data-page="tycoon"] .map-zoom-controls{top:105px}
+ html[data-page="tycoon"] #plantActionBtn,html[data-page="tycoon"] #storageActions{left:auto!important;right:8px!important;bottom:16px!important;transform:none!important;width:auto;max-width:calc(100vw - 190px)}
+ html[data-page="star"] .game-wrap{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px}
+ html[data-page="star"] .topbar{grid-column:1/-1}
+ html[data-page="star"] canvas{grid-column:1;grid-row:2/5;max-height:calc(100dvh - 85px);width:100%;object-fit:contain;align-self:start}
+ html[data-page="star"] .notice,html[data-page="star"] .controls,html[data-page="star"] .info{grid-column:2;margin:0}
+ html[data-page="star"] .controls{grid-row:3}
+}

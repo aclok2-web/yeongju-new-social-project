@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="index">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -295,6 +295,7 @@ canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background
 .log{overflow-y:auto}.modal-content{max-height:94dvh;overflow-y:auto}
 @media(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}.wrap{height:auto;min-height:100dvh}.layout{display:flex;flex-direction:column;flex:none}.game-wrap{height:70dvh;min-height:480px;flex:none}.side{height:auto;overflow:visible;display:grid;grid-template-rows:none;grid-auto-rows:max-content}.section-toggle{font-size:14px;padding:9px}.fold-content{padding:9px}.task-card,.log,.inv,.stat{font-size:13px}.rpg-dialog summary{font-size:17px}.rpg-dialog p{font-size:16px}.rpg-dialog{left:8px;right:8px;bottom:8px;padding:10px}.side>.fold-section:first-child .section-toggle{font-size:19px}#taskText{font-size:19px;min-height:100px}.log{height:100px}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <div class="toast" id="toast"></div>
@@ -1839,5 +1840,6 @@ if(new URLSearchParams(location.search).get("consultingComplete") === "1"){
 }
 requestAnimationFrame(function smoothLoop(now){gameLoop(now);requestAnimationFrame(smoothLoop)});
 </script>
-<script src="mission-guidance.js"></script></body>
+<script src="mission-guidance.js"></script><script src="mobile.js"></script>
+</body>
 </html>
